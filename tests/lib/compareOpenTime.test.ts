@@ -15,8 +15,8 @@ describe("compareOpenTime", () => {
   });
 
   it("compares by period when days are the same", () => {
-    const a = { ...base, open_time: "月Ⅰ" };
-    const b = { ...base, open_time: "月Ⅱ" };
+    const a = { ...base, open_time: "月I" };
+    const b = { ...base, open_time: "月II" };
     expect(compareOpenTime({ first: a, second: b })).toBeLessThan(0);
     expect(compareOpenTime({ first: b, second: a })).toBeGreaterThan(0);
   });
