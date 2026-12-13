@@ -37,13 +37,12 @@ test.describe("Transition Tests", () => {
 
   const clickRoom = async ({
     page,
-    roomSubstring,
+    roomName,
   }: {
     page: Page;
-    roomSubstring: string;
+    roomName: string;
   }) => {
-    const roomLink = page.getByRole("link").filter({ hasText: roomSubstring });
-    await roomLink.first().click();
+    await page.getByRole("link", { name: roomName, exact: true }).click();
   };
 
   const checkRoomDetail = async (page: Page) => {
@@ -62,9 +61,11 @@ test.describe("Transition Tests", () => {
   test("should navigate to room detail and back", async ({ page }) => {
     const searchString = "14";
     await inputSearchString({ page, searchString });
-    const roomSubstring = "302";
-    await clickRoom({ page, roomSubstring });
+    await clickRoom({ page, roomName: "14-302（八草）" });
     await checkRoomDetail(page);
+    await expect(
+      page.getByText("K1017000 : コンピュータリテラシ", { exact: true }),
+    ).toBeVisible();
     await goBack(page);
     await checkHome(page);
   });
